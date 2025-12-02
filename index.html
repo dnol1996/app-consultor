@@ -5,18 +5,18 @@
     <title>Consultor Diresa App</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     
-    <!-- --- CONFIGURACIÓN PWA (PARA QUE PAREZCA UNA APP) --- -->
+    <!-- --- CONFIGURACIÓN PWA --- -->
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Consultor CIE-10">
     <meta name="theme-color" content="#005a9c">
 
-    <!-- Icono para iOS/Android -->
+    <!-- Icono -->
     <link rel="apple-touch-icon" href="https://www.diresacallao.gob.pe/wdiresa/public/images/diresacallao.gob.pe.png">
     <link rel="icon" type="image/png" href="https://www.diresacallao.gob.pe/wdiresa/public/images/diresacallao.gob.pe.png">
 
-    <!-- MANIFIESTO EMBEBIDO (Truco para mantener todo en 1 solo archivo) -->
+    <!-- MANIFIESTO EMBEBIDO -->
     <link rel="manifest" href='data:application/manifest+json;base64,eyJuYW1lIjoiQ29uc3VsdG9yIERpcmVzYSBTaHViZWwiLCJzaG9ydF9uYW1lIjoiQ29uc3VsdG9yIiwiZGVzY3JpcHRpb24iOiJIZXJyYW1pZW50YSBkZSBjb25zdWx0YSBtZWRpY2EiLCJzdGFydF91cmwiOiIuIiwic2NvcGUiOiIuIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJiYWNrZ3JvdW5kX2NvbG9yIjoiI2Y0ZjdmNiIsInRoZW1lX2NvbG9yIjoiIzAwNWE5YyIsImljb25zIjpbeyJzcmMiOiJodHRwczovL3d3dy5kaXJlc2FjYWxsYW8uZ29iLnBlL3dkaXJlc2EvcHVibGljL2ltYWdlcy9kaXJlc2FjYWxsYW8uZ29iLnBlLnBuZyIsInR5cGUiOiJpbWFnZS9wbmciLCJzaXplcyI6IjE5MngxOTIifV19'>
 
     <!-- LIBRERÍAS -->
@@ -37,12 +37,10 @@
         body { 
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
             margin: 0; padding: 0; background-color: var(--bg); color: var(--text);
-            padding-bottom: 80px; /* Espacio para navegación inferior si hubiera */
+            padding-bottom: 80px; 
         }
 
         /* --- UI COMPONENTS --- */
-        
-        /* Header tipo App */
         .app-header {
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             color: white; padding: 15px 20px; padding-top: max(15px, env(safe-area-inset-top));
@@ -59,7 +57,6 @@
             padding: 2px 6px; border-radius: 4px; 
         }
 
-        /* Contenedores */
         .main-container { max-width: 600px; margin: 0 auto; padding: 15px; }
         
         .card {
@@ -72,18 +69,16 @@
             display: flex; align-items: center; gap: 8px; font-weight: 700;
         }
 
-        /* Inputs Modernos */
         .input-group { margin-bottom: 15px; }
         label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 0.85rem; color: #555; }
         
         input[type="text"], input[type="number"], select { 
-            width: 100%; padding: 14px; font-size: 16px; /* 16px evita zoom en iOS */
+            width: 100%; padding: 14px; font-size: 16px;
             border: 2px solid #eef2f7; border-radius: 10px; background-color: #fcfcfc;
             transition: all 0.2s; -webkit-appearance: none;
         }
         input:focus, select:focus { outline: none; border-color: var(--primary); background: white; }
         
-        /* Input File personalizado */
         .file-upload-wrapper {
             position: relative; overflow: hidden; display: inline-block; width: 100%;
         }
@@ -95,7 +90,6 @@
         .file-upload-btn.loaded { border-color: #28a745; background: #e8f5e9; color: #155724; border-style: solid; }
         input[type="file"] { position: absolute; font-size: 100px; opacity: 0; right: 0; top: 0; cursor: pointer; }
 
-        /* Botones */
         .btn {
             background-color: var(--primary); color: white; padding: 16px; 
             border: none; border-radius: 10px; font-size: 1rem; font-weight: 700;
@@ -104,9 +98,8 @@
         }
         .btn:active { transform: scale(0.98); }
         .btn-danger { background-color: #ff4757; box-shadow: 0 4px 6px rgba(255,71,87,0.2); }
-        .btn-secondary { background: white; color: var(--primary); border: 2px solid var(--primary); box-shadow: none; }
+        .btn-success { background-color: #28a745; box-shadow: 0 4px 6px rgba(40,167,69,0.2); }
 
-        /* Navegación Inferior (Tabs) */
         .bottom-nav {
             position: fixed; bottom: 0; left: 0; width: 100%; background: white;
             display: flex; justify-content: space-around; padding: 10px 0;
@@ -121,7 +114,6 @@
         .nav-item.active { color: var(--primary); font-weight: 700; }
         .nav-item svg { width: 24px; height: 24px; }
 
-        /* Resultados */
         .result-box {
             margin-top: 20px; padding: 15px; border-radius: 10px;
             text-align: center; font-weight: bold; animation: fadeIn 0.3s ease;
@@ -132,7 +124,6 @@
         .res-err { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
         .res-special { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
 
-        /* Sugerencias */
         .sugg-list {
             background: white; border: 1px solid #eee; border-radius: 0 0 10px 10px;
             max-height: 200px; overflow-y: auto; position: absolute; width: 100%; z-index: 100;
@@ -141,7 +132,6 @@
         .sugg-item { padding: 12px; border-bottom: 1px solid #eee; cursor: pointer; }
         .sugg-item:active { background: #f5f5f5; }
 
-        /* Splash */
         #splash {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: var(--primary); z-index: 5000;
@@ -166,7 +156,7 @@
             <img src="https://www.diresacallao.gob.pe/wdiresa/public/images/diresacallao.gob.pe.png" alt="Logo">
             <div>
                 <h1>Consultor CIE-10</h1>
-                <span class="version-badge">v3.0</span>
+                <span class="version-badge">v3.1</span>
             </div>
         </div>
         <button onclick="checkForUpdates()" style="background:none; border:none; color:white;">
@@ -180,7 +170,7 @@
         <div id="view-loader" class="card" style="display:none;">
             <h2><i data-lucide="database"></i> Configuración Inicial</h2>
             <p style="color:#666; font-size:0.9rem; margin-bottom:20px;">
-                Para activar la App, selecciona los archivos CSV. La próxima vez, la app recordará los datos.
+                Para activar la App, selecciona los archivos CSV.
             </p>
 
             <div class="input-group">
@@ -283,14 +273,31 @@
         <div id="view-settings" style="display:none;">
             <div class="card">
                 <h2><i data-lucide="settings"></i> Ajustes</h2>
-                <p>Versión de la App: <strong>3.0</strong></p>
+                <p>Versión de la App: <strong>3.1</strong></p>
+
+                <!-- BOTÓN DE INSTALACIÓN (Solo visible si el navegador lo permite) -->
+                <div id="install-container" style="display:none; margin-top:15px; padding:15px; background:#e8f5e9; border-radius:10px; border:1px solid #c3e6cb;">
+                    <p style="margin-top:0; color:#155724; font-size:0.9rem;"><strong>Instalar App:</strong> Para acceso rápido sin internet.</p>
+                    <button class="btn btn-success" onclick="installApp()">
+                        <i data-lucide="download"></i> Instalar en Inicio
+                    </button>
+                </div>
+
                 <hr style="border:0; border-top:1px solid #eee; margin:15px 0;">
+                
                 <button class="btn btn-danger" onclick="resetApp()">
                     <i data-lucide="trash-2"></i> Borrar Datos y Reiniciar
                 </button>
-                <p style="font-size:0.8rem; color:#888; margin-top:10px; text-align:center;">
-                    Esto borrará las bases de datos guardadas en el teléfono.
-                </button>
+                
+                <!-- AYUDA MANUAL PARA IPHONE/ANDROID -->
+                <div style="font-size:0.85rem; color:#666; margin-top:20px; background:#f9f9f9; padding:10px; border-radius:8px;">
+                    <strong>¿No ves el botón de instalar?</strong>
+                    <ul style="margin:5px 0 0 0; padding-left:20px;">
+                        <li><strong>Android (Chrome):</strong> Toca los 3 puntos arriba ➔ "Agregar a pantalla principal" o "Instalar aplicación".</li>
+                        <li><strong>iPhone (Safari):</strong> Toca el botón Compartir <i data-lucide="share" style="width:12px; display:inline;"></i> ➔ "Agregar a Inicio".</li>
+                    </ul>
+                </div>
+
             </div>
         </div>
 
@@ -310,28 +317,49 @@
     </nav>
 
     <script>
-        // --- CONFIGURACIÓN DE VERSIÓN Y ACTUALIZACIÓN ---
-        const APP_VERSION = "3.0"; // CAMBIA ESTO PARA ENVIAR ACTUALIZACIÓN
+        const APP_VERSION = "3.1";
         
         let DB = { cie10:[], cpms:[], topes_gen:[], topes_esp:[] };
         let loadCount = 0;
-        
-        // Excepciones Crónicos
+        let deferredPrompt; // Para guardar el evento de instalación
+
         const DX_CRONICOS = ["I10X","N180","N188","N189","N19X","E100","E101","E102","E103","E104","E105","E106","E107","E108","E109","E10X","E110","E111","E112","E113","E114"];
 
         document.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
-            checkVersion(); // Verificar si es una actualización
+            checkVersion();
             initApp();
         });
 
-        // --- SISTEMA DE CONTROL DE VERSIONES ---
+        // --- LÓGICA DE INSTALACIÓN (PWA) ---
+        window.addEventListener('beforeinstallprompt', (e) => {
+            // Evita que Chrome muestre el prompt automáticamente (para poder lanzarlo nosotros)
+            e.preventDefault();
+            deferredPrompt = e;
+            // Mostramos el botón de instalar en Ajustes
+            const btnContainer = document.getElementById('install-container');
+            if(btnContainer) btnContainer.style.display = 'block';
+        });
+
+        async function installApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    console.log('Usuario aceptó instalar');
+                }
+                deferredPrompt = null;
+                document.getElementById('install-container').style.display = 'none';
+            } else {
+                alert("Para instalar, usa el menú de tu navegador y busca 'Agregar a pantalla de inicio'.");
+            }
+        }
+
+        // --- SISTEMA DE VERSIONES ---
         function checkVersion() {
             const storedVer = localStorage.getItem('app_version');
             if (storedVer && storedVer !== APP_VERSION) {
-                // Hay una nueva versión, borrar caché antigua
-                alert(`¡Aplicación Actualizada a v${APP_VERSION}! Se recargarán los módulos.`);
-                // Opcional: localStorage.clear(); si la estructura de datos cambia drásticamente
+                alert(`¡Actualización v${APP_VERSION}! La aplicación se ha actualizado.`);
                 localStorage.setItem('app_version', APP_VERSION);
             } else if (!storedVer) {
                 localStorage.setItem('app_version', APP_VERSION);
@@ -339,10 +367,10 @@
         }
         
         function checkForUpdates() {
-            alert(`Estás usando la versión ${APP_VERSION}. Para actualizar, simplemente recarga la página web.`);
+            alert(`Versión actual: ${APP_VERSION}. Recarga la página para buscar actualizaciones.`);
         }
 
-        // --- NAVEGACIÓN ---
+        // --- NAVEGACIÓN Y CARGA ---
         function initApp() {
             if (localStorage.getItem('db_cie10') && localStorage.getItem('db_topes_gen')) {
                 loadDB();
@@ -360,12 +388,10 @@
                 document.getElementById('view-'+v).style.display = (v===view) ? 'block' : 'none';
             });
             document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-            // Activar icono correspondiente (simple logic)
             const index = view==='topes'?0 : view==='search'?1 : 2;
             document.querySelectorAll('.nav-item')[index].classList.add('active');
         }
 
-        // --- LÓGICA DE CARGA ---
         function loadDB() {
             try {
                 DB.cie10 = JSON.parse(localStorage.getItem('db_cie10'));
@@ -429,12 +455,10 @@
             localStorage.setItem('db_topes_esp', JSON.stringify(DB.topes_esp));
         }
 
-        // --- LISTENERS CARGA ---
         document.getElementById('file-cie10').addEventListener('change', e=>parse(e.target.files[0],'cie10','btn-cie10'));
         document.getElementById('file-cpms').addEventListener('change', e=>parse(e.target.files[0],'cpms','btn-cpms'));
         document.getElementById('file-topes').addEventListener('change', e=>parse(e.target.files[0],'topes','btn-topes'));
 
-        // --- LÓGICA CALCULADORA ---
         document.getElementById('in-forma').addEventListener('input', e=>sugg(e.target.value,'forma'));
         document.getElementById('in-med').addEventListener('input', e=>sugg(e.target.value,'med'));
         document.addEventListener('click', e=>{ if(!e.target.closest('.input-group')) document.querySelectorAll('.sugg-list').forEach(el=>el.style.display='none'); });
@@ -475,7 +499,6 @@
 
             if(!f && !m) { res.innerText="Indique forma o medicamento"; res.classList.add('res-err'); return; }
 
-            // 1. Específica
             let rule = m ? DB.topes_esp.find(x=>m.includes(x.n)||x.n.includes(m)) : null;
             if(rule) {
                 if(c <= rule.l) {
@@ -488,7 +511,6 @@
                 return;
             }
 
-            // 2. General + Crónicos
             let gen = DB.topes_gen.find(x=>x.c===f || x.n===f) || DB.topes_gen.find(x=>x.n.includes(f));
             if(!gen) { res.innerText="Forma no encontrada"; res.classList.add('res-err'); return; }
             
@@ -510,7 +532,6 @@
             }
         }
 
-        // --- LÓGICA BUSCADOR ---
         document.getElementById('in-search').addEventListener('keyup', e=>{
             const t = document.getElementById('search-type').value;
             const q = e.target.value.toUpperCase();
